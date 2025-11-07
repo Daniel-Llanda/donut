@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sweet Circle Donuts</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --pink: #ffd7e6;
+            --cream: #fff3e6;
+            --brown: #6b3f2f;
+            --accent: #ffb3c6;
+            --glass: rgba(255, 255, 255, 0.6);
+            --maxWidth: 1200px;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial;
+            margin: 0;
+            color: var(--brown);
+            background: linear-gradient(180deg, var(--cream), #fff);
+        }
+
+        /* Sticky nav */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.7));
+            backdrop-filter: blur(6px);
+            border-bottom: 1px solid rgba(107, 63, 47, 0.06)
+        }
+
+        .nav-wrap {
+            max-width: var(--maxWidth);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .logo .icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: conic-gradient(#ffd7e6, #ffb3c6, #fff7f9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 18px rgba(107, 63, 47, 0.08)
+        }
+
+        .logo h1 {
+            font-family: 'Pacifico';
+            font-size: 20px;
+            margin: 0;
+            color: var(--brown)
+        }
+
+        nav ul {
+            display: flex;
+            gap: 14px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center
+        }
+
+        nav a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            color: var(--brown);
+            text-decoration: none;
+            font-weight: 600
+        }
+
+        nav a:hover {
+            background: var(--glass)
+        }
+
+        .donut-icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: linear-gradient(90deg, var(--pink), var(--accent));
+            display: inline-block;
+            box-shadow: inset 0 -6px 8px rgba(255, 255, 255, 0.3)
+        }
+
+        /* Hero */
+        .hero {
+            max-width: var(--maxWidth);
+            margin: 28px auto;
+            padding: 28px;
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 28px;
+            align-items: center
+        }
+
+        .hero-text h2 {
+            font-family: 'Pacifico';
+            font-size: 44px;
+            margin: 0;
+            color: var(--brown)
+        }
+
+        .hero-text p.lead {
+            font-size: 18px;
+            color: #5a3d31;
+            margin-top: 8px
+        }
+
+        .cta {
+            margin-top: 18px;
+            display: flex;
+            gap: 12px
+        }
+
+        .btn {
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            border: 0;
+            cursor: pointer
+        }
+
+        .btn-primary {
+            background: var(--brown);
+            color: #fff
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--brown);
+            color: var(--brown)
+        }
+
+        .hero-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: linear-gradient(180deg, #fff, #fff7f3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            max-width: 360px;
+            object-fit: cover;
+            border-radius: 16px;
+            transform: rotate(-6deg);
+            box-shadow: 0 20px 40px rgba(107, 63, 47, 0.12)
+        }
+
+        /* Promo banner */
+        .promo {
+            max-width: var(--maxWidth);
+            margin: 10px auto;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(90deg, var(--accent), var(--pink));
+            border-radius: 999px;
+            font-weight: 700;
+            color: var(--brown)
+        }
+
+        /* Sections */
+        .container {
+            max-width: var(--maxWidth);
+            margin: 30px auto;
+            padding: 0 20px
+        }
+
+        h3.section-title {
+            font-size: 22px;
+            margin: 0 0 12px;
+            color: var(--brown)
+        }
+
+        /* Menu grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px
+        }
+
+        .donut-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+            box-shadow: 0 8px 24px rgba(107, 63, 47, 0.06)
+        }
+
+        .donut-card img {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 50%
+        }
+
+        .price {
+            font-weight: 700;
+            color: var(--brown)
+        }
+
+        /* About */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 20px;
+            align-items: center
+        }
+
+        .founders img {
+            width: 100%;
+            border-radius: 12px;
+            object-fit: cover
+        }
+
+        .about p {
+            margin-top: 8px;
+            color: #5a3d31;
+            line-height: 1.5
+        }
+
+        /* Order form */
+        .order-card {
+            background: linear-gradient(180deg, #fff7f3, #fff);
+            padding: 18px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(107, 63, 47, 0.06)
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px
+        }
+
+        label {
+            font-size: 14px
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(107, 63, 47, 0.12);
+            font-size: 14px
+        }
+
+        .order-submit {
+            margin-top: 12px
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 20px
+        }
+
+        .map {
+            border-radius: 12px;
+            overflow: hidden;
+            min-height: 240px
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 40px;
+            background: linear-gradient(180deg, #fff, #fff0e6);
+            padding: 28px
+        }
+
+        .footer-inner {
+            max-width: var(--maxWidth);
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            justify-content: space-between
+        }
+
+        .newsletter input {
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(107, 63, 47, 0.12);
+            margin-right: 8px
+        }
+
+        /* Donut sprinkles animation */
+        .sprinkle {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.9
+        }
+
+        @keyframes floaty {
+            0% {
+                transform: translateY(0) rotate(0)
+            }
+
+            50% {
+                transform: translateY(-18px) rotate(20deg)
+            }
+
+            100% {
+                transform: translateY(0) rotate(0)
+            }
+        }
+
+        .sprinkle.s1 {
+            left: 10%;
+            top: 10%;
+            animation: floaty 6s ease-in-out infinite
+        }
+
+        .sprinkle.s2 {
+            left: 70%;
+            top: 8%;
+            animation: floaty 5s ease-in-out 0.6s infinite
+        }
+
+        .sprinkle.s3 {
+            left: 40%;
+            top: 2%;
+            animation: floaty 7s ease-in-out 0.9s infinite
+        }
+
+        /* responsive */
+        @media (max-width:900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 18px
+            }
+
+            .about {
+                grid-template-columns: 1fr
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr
+            }
+
+            nav ul {
+                display: none
+            }
+
+            .mobile-menu-btn {
+                display: block
+            }
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: 0;
+            font-size: 20px
+        }
+
+        /* Testimonials */
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px
+        }
+
+        .testimonial {
+            background: #fff;
+            padding: 12px;
+            border-radius: 12px;
+            box-shadow: 0 8px 18px rgba(107, 63, 47, 0.06)
+        }
+
+        /* small helpers */
+        .muted {
+            color: #7b5a4b
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="nav-wrap">
+            <div class="logo">
+                <div class="icon" aria-hidden>
+                    <!-- simple donut svg -->
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden>
+                        <circle cx="12" cy="12" r="9" fill="#fff3f6" stroke="#ffd7e6" stroke-width="2" />
+                        <circle cx="12" cy="12" r="4" fill="#fff" stroke="#ffb3c6" stroke-width="2" />
+                    </svg>
+                </div>
+                <h1>Sweet Circle Donuts</h1>
+            </div>
+
+            <nav>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+                <ul id="navList">
+                    <li><a href="#home"><span class="donut-icon"></span> Home</a></li>
+                    <li><a href="#menu"><span class="donut-icon"></span> Menu</a></li>
+                    <li><a href="#about"><span class="donut-icon"></span> About</a></li>
+                    <li><a href="#order"><span class="donut-icon"></span> Order</a></li>
+                    <li><a href="#contact"><span class="donut-icon"></span> Contact</a></li>
+                </ul>
+            </nav>
+
+            <div style="display:flex;gap:10px;align-items:center">
+                <a class="btn btn-outline" href="#order">Order Now</a>
+                <a class="btn btn-primary" href="#contact">Visit Us</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Promo -->
+        <div class="promo">Buy 6, Get 1 Free! — Today only</div>
+
+        <!-- Hero -->
+        <section class="hero" id="home">
+            <div class="hero-text">
+                <h2>Where Every Bite Is Happiness!</h2>
+                <p class="lead">Freshly made every morning with love, Sweet Circle Donuts crafts whimsical flavors and
+                    joyful bites. We use premium ingredients and bake each donut to perfection.</p>
+                <div class="cta">
+                    <a class="btn btn-primary" href="#order">Order Now</a>
+                    <a class="btn btn-outline" href="#contact">Visit Us</a>
+                </div>
+
+                <div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap">
+                    <span class="muted">Open daily</span>
+                    <strong> · 7:00 AM — 6:00 PM</strong>
+                </div>
+            </div>
+
+            <div class="hero-image" aria-hidden>
+                <img src="https://images.unsplash.com/photo-1606312619865-5f1d3c2b4f0b?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.0.3&s=123456"
+                    alt="Fresh donuts on plate">
+                <img class="sprinkle s1"
+                    src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='10'><rect rx='3' width='6' height='10' fill='%23ffb3c6'/></svg>" />
+                <img class="sprinkle s2"
+                    src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='8'><rect rx='3' width='5' height='8' fill='%23ffd7e6'/></svg>" />
+                <img class="sprinkle s3"
+                    src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='8'><rect rx='3' width='4' height='8' fill='%23fff7f9'/></svg>" />
+            </div>
+        </section>
+
+        <!-- Menu -->
+        <section id="menu" class="container">
+            <h3 class="section-title">Menu</h3>
+            <p class="muted">Classic flavors, seasonal specials, and our signature creations.</p>
+
+            <div style="margin-top:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+                <div
+                    style="background:linear-gradient(90deg,var(--pink),var(--accent));padding:8px;border-radius:12px;font-weight:700">
+                    Donut of the Month: Salted Caramel Crunch</div>
+                <div style="padding:6px 10px;background:#fff;border-radius:10px;border:1px solid rgba(107,63,47,0.06)">
+                    Featured</div>
+            </div>
+
+            <div class="menu-grid" style="margin-top:18px">
+                <!-- Card 1 -->
+                <div class="donut-card">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcdef"
+                        alt="Strawberry Glazed">
+                    <div style="text-align:center">
+                        <div style="font-weight:700">Strawberry Glazed</div>
+                        <div class="muted">Fresh strawberry frosting & sprinkles</div>
+                        <div class="price">₱65</div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="donut-card">
+                    <img src="https://images.unsplash.com/photo-1589927986089-35812388d1f4?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=789012"
+                        alt="Chocolate Fudge">
+                    <div style="text-align:center">
+                        <div style="font-weight:700">Chocolate Fudge</div>
+                        <div class="muted">Rich chocolate glaze</div>
+                        <div class="price">₱75</div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="donut-card">
+                    <img src="https://images.unsplash.com/photo-1613470389014-1c6f1b8fd3b6?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=345678"
+                        alt="Maple Bacon">
+                    <div style="text-align:center">
+                        <div style="font-weight:700">Maple Bacon</div>
+                        <div class="muted">Sweet maple glaze with crispy bacon</div>
+                        <div class="price">₱85</div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="donut-card">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=901234"
+                        alt="Matcha Delight">
+                    <div style="text-align:center">
+                        <div style="font-weight:700">Matcha Delight</div>
+                        <div class="muted">Light matcha frosting</div>
+                        <div class="price">₱80</div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="donut-card">
+                    <img src="https://images.unsplash.com/photo-1566843976125-5d7a2d6b2cbe?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=567890"
+                        alt="Classic Glazed">
+                    <div style="text-align:center">
+                        <div style="font-weight:700">Classic Glazed</div>
+                        <div class="muted">Soft and fluffy</div>
+                        <div class="price">₱55</div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="donut-card">
+                    <img src="https://images.unsplash.com/photo-1606756794826-3d0f6f3a1f7f?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=112233"
+                        alt="Ube Dream">
+                    <div style="text-align:center">
+                        <div style="font-weight:700">Ube Dream</div>
+                        <div class="muted">Filipino purple yam twist</div>
+                        <div class="price">₱90</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="container" style="margin-top:28px">
+            <h3 class="section-title">About Us</h3>
+            <div class="about">
+                <div>
+                    <p><strong>Sweet Circle Donuts</strong> started in a tiny kitchen with a big dream: to spread joy
+                        one donut at a time. Our founders, lifelong bakers and stubborn optimists, wanted a place where
+                        comfort meets creativity. Every recipe is tested, every donut hand-finished, and every customer
+                        treated like family.</p>
+                    <p>We source quality ingredients and bake daily — no preservatives, just honest goodness. Come by
+                        for a morning treat, afternoon pick-me-up, or a sweet gift for someone you love.</p>
+                </div>
+                <div class="founders">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=445566"
+                        alt="Founders portrait">
+                </div>
+            </div>
+        </section>
+
+        <!-- Order Online -->
+        <section id="order" class="container" style="margin-top:28px">
+            <h3 class="section-title">Order Online</h3>
+            <div style="display:grid;grid-template-columns:1fr 420px;gap:18px;align-items:start">
+
+                <div>
+                    <p class="muted">Choose pickup or delivery. We'll confirm by phone.</p>
+
+                    <div class="order-card">
+                        <form id="orderForm">
+                            <div style="display:flex;gap:10px;margin-bottom:10px">
+                                <div style="flex:1">
+                                    <label for="name">Name</label>
+                                    <input id="name" name="name" required placeholder="Juan Dela Cruz">
+                                </div>
+                                <div style="width:180px">
+                                    <label for="phone">Contact Number</label>
+                                    <input id="phone" name="phone" required placeholder="0917-XXX-XXXX">
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom:10px">
+                                <label for="donut">Donut Selection</label>
+                                <select id="donut" name="donut">
+                                    <option>Classic Glazed — ₱55</option>
+                                    <option>Strawberry Glazed — ₱65</option>
+                                    <option>Chocolate Fudge — ₱75</option>
+                                    <option>Maple Bacon — ₱85</option>
+                                    <option>Matcha Delight — ₱80</option>
+                                    <option>Ube Dream — ₱90</option>
+                                </select>
+                            </div>
+
+                            <div style="display:flex;gap:10px;margin-bottom:10px;align-items:center">
+                                <div style="width:120px">
+                                    <label for="quantity">Quantity</label>
+                                    <input id="quantity" name="quantity" type="number" value="1" min="1">
+                                </div>
+                                <div style="flex:1">
+                                    <label for="method">Payment Method</label>
+                                    <select id="method" name="method">
+                                        <option>Cash (Pickup)</option>
+                                        <option>GCash</option>
+                                        <option>Card on Delivery</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom:10px">
+                                <label for="notes">Notes (optional)</label>
+                                <textarea id="notes" rows="3"
+                                    placeholder="Any customization? e.g., extra sprinkles"></textarea>
+                            </div>
+
+                            <div class="order-submit">
+                                <button type="submit" class="btn btn-primary">Place Order</button>
+                            </div>
+                        </form>
+
+                        <div id="orderMessage"
+                            style="margin-top:12px;display:none;padding:10px;border-radius:8px;background:#fffbe8;border:1px solid rgba(107,63,47,0.06)">
+                        </div>
+                    </div>
+                </div>
+
+                <aside>
+                    <div
+                        style="background:#fff;padding:12px;border-radius:12px;box-shadow:0 8px 18px rgba(107,63,47,0.06)">
+                        <h4 style="margin:0 0 8px">Customize Your Donut</h4>
+                        <p class="muted">Choose glaze, toppings, and a message. (In-shop pickup only)</p>
+                        <button class="btn btn-outline" id="customizeBtn">Start Customizing</button>
+                    </div>
+
+                    <div
+                        style="margin-top:12px;background:#fff;padding:12px;border-radius:12px;box-shadow:0 8px 18px rgba(107,63,47,0.06)">
+                        <h4 style="margin:0 0 8px">Customer Favorites</h4>
+                        <ol style="margin:0 0 0 18px;padding:0;color:#5a3d31">
+                            <li>Classic Glazed</li>
+                            <li>Strawberry Glazed</li>
+                            <li>Ube Dream</li>
+                        </ol>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="container" style="margin-top:28px">
+            <h3 class="section-title">What our customers say</h3>
+            <div class="testimonials">
+                <div class="testimonial">
+                    <strong>Maria C.</strong>
+                    <p class="muted">"Best donuts in town — always fresh and so fluffy!"</p>
+                </div>
+                <div class="testimonial">
+                    <strong>Jason R.</strong>
+                    <p class="muted">"The Ube Dream is my weekly treat. Highly recommend."</p>
+                </div>
+                <div class="testimonial">
+                    <strong>Leah S.</strong>
+                    <p class="muted">"Friendly staff and fun flavors. My kids love the sprinkles!"</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="container" style="margin-top:28px">
+            <h3 class="section-title">Contact & Visit</h3>
+            <div class="contact-grid">
+                <div>
+                    <p style="margin:0 0 8px">Visit us at:</p>
+                    <address>
+                        <strong>Sweet Circle Donuts</strong><br>
+                        123 Happy Lane, Donutville<br>
+                        Manila, Philippines<br>
+                    </address>
+
+                    <p style="margin-top:8px">Phone: <a href="tel:+639171234567">0917-123-4567</a></p>
+                    <p>Follow us:
+                        <a href="#">Instagram</a> · <a href="#">Facebook</a> · <a href="#">TikTok</a>
+                    </p>
+                </div>
+
+                <div class="map">
+                    <!-- Google Maps embed placeholder: replace src with your real embed -->
+                    <iframe width="100%" height="100%" frameborder="0" style="border:0"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3875.0!2d121.0!3d14.6"
+                        allowfullscreen aria-hidden="false" tabindex="0"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <strong>Sweet Circle Donuts</strong>
+                <p class="muted">Open daily: 7:00 AM — 6:00 PM</p>
+            </div>
+
+            <div class="newsletter">
+                <label for="email"><strong>Join our newsletter</strong></label>
+                <div style="display:flex;gap:8px;margin-top:6px">
+                    <input id="email" placeholder="you@email.com">
+                    <button class="btn btn-primary" id="subscribeBtn">Subscribe</button>
+                </div>
+            </div>
+
+            <div>
+                <div style="display:flex;gap:8px;align-items:center">
+                    <a href="#">Instagram</a>
+                    <a href="#">Facebook</a>
+                    <a href="#">TikTok</a>
+                </div>
+                <p class="muted" style="margin-top:8px">© 2025 Sweet Circle Donuts</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Customize Modal (simple) -->
+    <div id="customModal"
+        style="position:fixed;inset:0;background:rgba(0,0,0,0.4);display:none;align-items:center;justify-content:center;padding:20px;z-index:200">
+        <div
+            style="background:#fff;border-radius:12px;max-width:480px;width:100%;padding:18px;box-shadow:0 20px 40px rgba(0,0,0,0.2)">
+            <h3 style="margin-top:0">Customize Your Donut</h3>
+            <form id="customForm">
+                <div style="display:flex;gap:8px;margin-bottom:8px">
+                    <select id="glaze">
+                        <option>Chocolate</option>
+                        <option>Strawberry</option>
+                        <option>Vanilla</option>
+                        <option>Maple</option>
+                    </select>
+                    <select id="topping">
+                        <option>Sprinkles</option>
+                        <option>Crushed Nuts</option>
+                        <option>Oreo Crumbs</option>
+                        <option>None</option>
+                    </select>
+                </div>
+                <div style="margin-bottom:8px"><input id="message" placeholder="Optional message (e.g. 'Happy B-day!')">
+                </div>
+                <div style="display:flex;gap:8px;justify-content:flex-end">
+                    <button type="button" class="btn btn-outline" id="closeModal">Cancel</button>
+                    <button class="btn btn-primary" type="submit">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // mobile menu toggle
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const navList = document.getElementById('navList');
+        mobileBtn?.addEventListener('click', () => {
+            if (navList.style.display === 'flex') navList.style.display = '';
+            else navList.style.display = 'flex';
+            navList.style.flexDirection = 'column';
+        });
+
+        // Order form handling (simulated)
+        const orderForm = document.getElementById('orderForm');
+        const orderMessage = document.getElementById('orderMessage');
+        orderForm?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const donut = document.getElementById('donut').value;
+            const qty = document.getElementById('quantity').value;
+            orderMessage.style.display = 'block';
+            orderMessage.innerHTML = `Thanks <strong>${name}</strong>! Your order for <strong>${qty}</strong> x ${donut} has been received. We'll call to confirm.`;
+            orderForm.reset();
+        });
+
+        // Subscribe button
+        document.getElementById('subscribeBtn')?.addEventListener('click', () => {
+            const email = document.getElementById('email').value;
+            if (!email) return alert('Please enter an email to subscribe.');
+            alert('Thanks for subscribing — we\'ll send sweet deals to ' + email);
+            document.getElementById('email').value = '';
+        });
+
+        // Customize modal
+        const customModal = document.getElementById('customModal');
+        document.getElementById('customizeBtn')?.addEventListener('click', () => customModal.style.display = 'flex');
+        document.getElementById('closeModal')?.addEventListener('click', () => customModal.style.display = 'none');
+        document.getElementById('customForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Customization saved! Add it to your order at pickup.');
+            customModal.style.display = 'none';
+        });
+
+        // Smooth scrolling for nav
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function (evt) {
+                evt.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+
+</body>
+
+</html>
